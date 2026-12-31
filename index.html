@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>هدية من ليالي رمضان</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header>
+  <div class="brand"><span class="brand-icon">☾</span><span>ليالي رمضان</span></div>
+  <button id="sound" class="sound" type="button" aria-label="تشغيل الصوت">♫ <span>الصوت</span></button>
+</header>
+<main>
+  <div class="progress" aria-label="مراحل الهدية" id="progress"></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <p class="foot">صُنعت بمحبة لليالي رمضان <span>✦</span></p>
+</main>
+<audio id="music" preload="auto" loop></audio>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
