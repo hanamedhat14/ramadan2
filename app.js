@@ -1,32 +1,8 @@
 const gift = window.GIFT;
 const card = document.getElementById('card');
 const progress = document.getElementById('progress');
-const music = document.getElementById('music');
-const sound = document.getElementById('sound');
 let stage = 0;
 let lit = new Set();
-music.src = gift.audio;
-function syncSound() {
-  sound.setAttribute('aria-pressed', String(!music.paused));
-  sound.setAttribute('aria-label', music.paused ? 'تشغيل الصوت' : 'إيقاف الصوت');
-  sound.querySelector('span').textContent = music.paused ? 'تشغيل الصوت' : 'إيقاف الصوت';
-}
-async function playMusic() {
-  try { await music.play(); } catch (_) { /* Browser may require a gesture or a local audio file. */ }
-  syncSound();
-}
-sound.addEventListener('click', () => { if (music.paused) playMusic(); else music.pause(); });
-music.addEventListener('play', syncSound);
-music.addEventListener('pause', syncSound);
-music.addEventListener('error', () => {
-  sound.title = 'أضيفي ملف song.mp3 بجوار index.html لتشغيل الأغنية';
-  syncSound();
-});
-playMusic();
-document.addEventListener('click', e => {
-  if (e.target.closest('#sound')) return;
-  if (music.paused && !music.error) playMusic();
-});
 
 const lantern = `<svg viewBox="0 0 60 100" aria-hidden="true">
 <g stroke="#d7a956" stroke-width="2" stroke-linejoin="round">
@@ -154,4 +130,4 @@ function draw(t) {
   if(!reduced) requestAnimationFrame(draw);
 }
 addEventListener('resize',()=>{resize(); if(reduced) draw(0);});
-resize(); requestAnimationFrame(draw); render(); syncSound();
+resize(); requestAnimationFrame(draw); render();
